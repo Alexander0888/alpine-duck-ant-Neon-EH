@@ -1,0 +1,26 @@
+{
+  "name": "alpine-duck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A realistic 3D adventure game set in a Swiss Alpine village. Play as a duck, evade hunters and find your hidden barn.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:assets": "tsx scripts/build-assets.ts"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.4"
+  }
+}

@@ -1,0 +1,168 @@
+[
+  {
+    "id": "alps_field",
+    "name": "Alps Field",
+    "type": "hdri",
+    "authors": [
+      "Andreas Mischok"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/alps_field",
+    "files": [
+      "public/assets/environment/alps_field_1k.hdr"
+    ]
+  },
+  {
+    "id": "leafy_grass",
+    "name": "Leafy Grass",
+    "type": "texture",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/leafy_grass",
+    "files": [
+      "public/assets/textures/grass_meadow_diff.jpg",
+      "public/assets/textures/grass_meadow_nor.jpg",
+      "public/assets/textures/grass_meadow_rough.jpg"
+    ]
+  },
+  {
+    "id": "gravel_road",
+    "name": "Gravel Road",
+    "type": "texture",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/gravel_road",
+    "files": [
+      "public/assets/textures/dirt_path_diff.jpg",
+      "public/assets/textures/dirt_path_nor.jpg",
+      "public/assets/textures/dirt_path_rough.jpg"
+    ]
+  },
+  {
+    "id": "rock_boulder_dry",
+    "name": "Rock Boulder Dry",
+    "type": "texture",
+    "authors": [
+      "Dimitrios Savva",
+      "Rico Cilliers"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/rock_boulder_dry",
+    "files": [
+      "public/assets/textures/alpine_rock_diff.jpg",
+      "public/assets/textures/alpine_rock_nor.jpg",
+      "public/assets/textures/alpine_rock_rough.jpg"
+    ]
+  },
+  {
+    "id": "dark_wooden_planks",
+    "name": "Dark Wooden Planks",
+    "type": "texture",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/dark_wooden_planks",
+    "files": [
+      "public/assets/textures/chalet_wood_diff.jpg",
+      "public/assets/textures/chalet_wood_nor.jpg",
+      "public/assets/textures/chalet_wood_rough.jpg"
+    ]
+  },
+  {
+    "id": "weathered_planks",
+    "name": "Weathered Planks",
+    "type": "texture",
+    "authors": [
+      "Dario Barresi",
+      "Dimitrios Savva"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/weathered_planks",
+    "files": [
+      "public/assets/textures/barn_wood_diff.jpg",
+      "public/assets/textures/barn_wood_nor.jpg",
+      "public/assets/textures/barn_wood_rough.jpg"
+    ]
+  },
+  {
+    "id": "stone_wall",
+    "name": "Stone Wall",
+    "type": "texture",
+    "authors": [
+      "Dario Barresi",
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/stone_wall",
+    "files": [
+      "public/assets/textures/chalet_stone_diff.jpg",
+      "public/assets/textures/chalet_stone_nor.jpg",
+      "public/assets/textures/chalet_stone_rough.jpg"
+    ]
+  },
+  {
+    "id": "white_plaster_02",
+    "name": "White Plaster 02",
+    "type": "texture",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/white_plaster_02",
+    "files": [
+      "public/assets/textures/chalet_plaster_diff.jpg",
+      "public/assets/textures/chalet_plaster_nor.jpg",
+      "public/assets/textures/chalet_plaster_rough.jpg"
+    ]
+  },
+  {
+    "id": "roof_slates_02",
+    "name": "Roof Slates 02",
+    "type": "texture",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/roof_slates_02",
+    "files": [
+      "public/assets/textures/roof_tiles_diff.jpg",
+      "public/assets/textures/roof_tiles_nor.jpg",
+      "public/assets/textures/roof_tiles_rough.jpg"
+    ]
+  },
+  {
+    "id": "bark_brown_02",
+    "name": "Bark Brown 02",
+    "type": "texture",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/bark_brown_02",
+    "files": [
+      "public/assets/textures/pine_bark_diff.jpg",
+      "public/assets/textures/pine_bark_nor.jpg",
+      "public/assets/textures/pine_bark_rough.jpg"
+    ]
+  },
+  {
+    "id": "cobblestone_05",
+    "name": "Cobblestone 05",
+    "type": "texture",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0 1.0 Universal",
+    "sourceUrl": "https://polyhaven.com/a/cobblestone_05",
+    "files": [
+      "public/assets/textures/cobblestone_diff.jpg",
+      "public/assets/textures/cobblestone_nor.jpg",
+      "public/assets/textures/cobblestone_rough.jpg"
+    ]
+  }
+]
