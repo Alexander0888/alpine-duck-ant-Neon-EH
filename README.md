@@ -2,7 +2,9 @@
 
 Реалистичная браузерная 3D-приключенческая игра с открытым миром, элементами исследования, скрытности и уклонения от опасности, действие которой разворачивается в солнечной швейцарской деревне в Бернских Альпах.
 
-> **Опубликованная версия (GitHub Pages):** `https://<github-username>.github.io/alpine-duck-ant-Neon-EH/` *(ссылка станет активна сразу после публикации на GitHub Pages)*
+> **Играть онлайн (GitHub Pages):** [https://alexander0888.github.io/alpine-duck-ant-Neon-EH/](https://alexander0888.github.io/alpine-duck-ant-Neon-EH/)
+>
+> **Исходный код:** [https://github.com/Alexander0888/alpine-duck-ant-Neon-EH](https://github.com/Alexander0888/alpine-duck-ant-Neon-EH)
 
 ---
 
