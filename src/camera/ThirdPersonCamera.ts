@@ -7,7 +7,7 @@ import { clamp, damp } from '../utils/math';
 export class ThirdPersonCamera {
   public readonly camera: THREE.PerspectiveCamera;
   public yaw = 0; // Camera azimuth around duck; 0 => camera sits South (+Z) looking North (-Z)
-  public pitch = 0.28;
+  public pitch = 0.21;
   public sensitivity = 1.0;
 
   private currentDistance = GAME_CONFIG.camera.distance;
@@ -90,7 +90,7 @@ export class ThirdPersonCamera {
   public resetBehindDuck(duckPos: THREE.Vector3, duckYaw: number): void {
     // Duck faces +Z at yaw=0, -Z at yaw=PI; camera sits behind duck
     this.yaw = duckYaw - Math.PI;
-    this.pitch = 0.28;
+    this.pitch = 0.21;
     this.currentDistance = GAME_CONFIG.camera.distance;
     this.currentPivot.set(duckPos.x, duckPos.y + 0.65, duckPos.z);
   }
@@ -168,7 +168,7 @@ export class ThirdPersonCamera {
 
     this.desiredPos.set(
       this.currentPivot.x + sinY * cosP * targetBaseDist,
-      this.currentPivot.y + sinP * targetBaseDist + (isInsideBarn ? 0.35 : 0.45),
+      this.currentPivot.y + sinP * targetBaseDist + (isInsideBarn ? 0.35 : 0.26),
       this.currentPivot.z + cosY * cosP * targetBaseDist,
     );
 
@@ -185,7 +185,7 @@ export class ThirdPersonCamera {
 
     this.camera.position.set(
       this.currentPivot.x + sinY * cosP * this.currentDistance,
-      this.currentPivot.y + sinP * this.currentDistance + (isInsideBarn ? 0.32 : 0.42),
+      this.currentPivot.y + sinP * this.currentDistance + (isInsideBarn ? 0.32 : 0.24),
       this.currentPivot.z + cosY * cosP * this.currentDistance,
     );
 
@@ -195,7 +195,7 @@ export class ThirdPersonCamera {
       this.camera.position.y = camGround + 0.38;
     }
 
-    this.lookTarget.set(this.currentPivot.x, this.currentPivot.y + 0.08, this.currentPivot.z);
+    this.lookTarget.set(this.currentPivot.x, this.currentPivot.y + 0.28, this.currentPivot.z);
     this.camera.lookAt(this.lookTarget);
   }
 
@@ -209,8 +209,8 @@ export class ThirdPersonCamera {
     const y = Math.max(gY + 0.72, duckPos.y + 0.88 + Math.sin(this.menuOrbitAngle * 0.7) * 0.12);
 
     this.camera.position.set(x, y, z);
-    // Keep the Mallard duck visible in lower-right foreground while framing village chalets, church & snowy Alps!
-    this.camera.lookAt(duckPos.x - 0.55, duckPos.y + 0.65, duckPos.z - 8.5);
+    // Keep the Mallard duck visible in lower-right foreground while framing village chalets, church, snowy Alps & blue sky!
+    this.camera.lookAt(duckPos.x - 0.55, duckPos.y + 1.05, duckPos.z - 8.5);
   }
 
   /** Calm victory camera framing the safe duck nestled behind the hay inside the hidden barn */

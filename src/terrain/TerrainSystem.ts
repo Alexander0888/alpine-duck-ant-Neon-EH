@@ -251,11 +251,11 @@ export class TerrainSystem {
 
     let h = 1.6 + northSlope + (macro + medium) * villageFlatten + fine + westHill + eastRidge + northKnolls;
 
-    // Gentle valley rim ramp starting right near outer boundary (+/-145m)
+    // Gentle green alpine valley rim rising smoothly beyond the playable boundary (+/-145m)
     const edgeDist = Math.max(Math.abs(x), Math.abs(z));
-    if (edgeDist > 142) {
-      const rim = smoothstep(142, 165, edgeDist);
-      h += rim * 12.0;
+    if (edgeDist > 145) {
+      const rim = smoothstep(145, 170, edgeDist);
+      h += rim * 4.5;
     }
 
     return clamp(h, 0.2, 30);
@@ -402,8 +402,8 @@ export class TerrainSystem {
       const streamBed = 1 - smoothstep(streamHalf - 0.6, streamHalf + 2.2, streamDist);
 
       this.getNormal(x, z, normalTmp);
-      const slopeRock = smoothstep(0.90, 0.76, normalTmp.y);
-      const northRock = smoothstep(-105, -144, z) * fbm2D(x * 0.05, z * 0.05, 2, 701) * 0.45;
+      const slopeRock = smoothstep(0.88, 0.72, normalTmp.y);
+      const northRock = smoothstep(-115, -155, z) * fbm2D(x * 0.05, z * 0.05, 2, 701) * 0.28;
 
       let wCobble = road.cobble;
       let wDirt = Math.max(road.dirt, streamBed * 0.82) * (1 - wCobble);
@@ -496,7 +496,7 @@ export class TerrainSystem {
             vec3 cGrass = mix(cGrassNear, cGrassMacro, 0.35) * vec3(0.74, 1.12, 0.56);
             vec3 cDirt = texture2D(uDirtMap, uvDirt).rgb * vec3(1.06, 0.98, 0.88);
             vec3 cCobble = texture2D(uCobbleMap, uvCobble).rgb * vec3(1.02, 1.0, 0.96);
-            vec3 cRock = texture2D(uRockMap, uvRock).rgb * vec3(0.95, 0.96, 0.98);
+            vec3 cRock = texture2D(uRockMap, uvRock).rgb * vec3(0.78, 0.80, 0.82);
 
             vec3 blended = cGrass * vSplat.r + cDirt * vSplat.g + cCobble * vSplat.b + cRock * vSplat.a;
             diffuseColor *= vec4(blended, 1.0);
@@ -512,106 +512,93 @@ export class TerrainSystem {
   }
 
   /**
-   * Builds a sweeping 360-degree multi-layered Bernese Alps mountain ring (150m to 1450m radius)
-   * with green foothills, dark pine slopes, jagged granite peaks, and bright glacier snowcaps!
+   * Builds a sweeping 360-degree multi-layered Bernese Alps mountain ring (166m to 1480m radius)
+   * with green foothills, dark conifer forests, jagged granite ridges, and luminous glacier snowcaps!
    */
   public buildAlpineMountainPanorama(rockDetailTex?: THREE.Texture): THREE.Mesh {
-    const radialSegs = 82;
-    const angularSegs = 180;
-    const innerR = 148;
-    const outerR = 1450;
+    const radialSegs = 84;
+    const angularSegs = 200;
+    const outerR = 1480;
 
     const positions: number[] = [];
     const uvs: number[] = [];
-    const colors: number[] = [];
     const indices: number[] = [];
 
-    const colorMeadow = new THREE.Color(0x4f7f38);
-    const colorPine = new THREE.Color(0x2a4927);
-    const colorGranite = new THREE.Color(0x7c828a);
-    const colorDarkCliff = new THREE.Color(0x4c535d);
-    const colorSnow = new THREE.Color(0xf6f9fd);
+    const colorMeadow = new THREE.Color(0x56883d);
+    const colorPine = new THREE.Color(0x2b4b28);
+    const colorGranite = new THREE.Color(0x7a818b);
+    const colorDarkCliff = new THREE.Color(0x4b535e);
+    const colorSnow = new THREE.Color(0xf6faff);
     const tmpColor = new THREE.Color();
 
-    // Sample mountain elevation continuously across 360 degrees
+    // Sample mountain elevation continuously across 360 degrees with realistic Alpine proportions
+    // so green foothills, forested ridges, granite crags, glacier snowcaps, and blue sky all frame naturally!
     const sampleMountainH = (x: number, z: number, rNorm: number, angle: number): number => {
-      // Dramatic high Bernese Alps massif to the North/NE/NW, scenic alpine ridges to East/West/South
-      const northDrama = 0.50 + 0.50 * Math.max(0, -Math.sin(angle)); // -Z is North
-      const peakAmp = (150 + northDrama * 265) * Math.pow(Math.max(0, rNorm), 1.48);
+      // Dramatic high Bernese Alps massif to the North/NE/NW (-Z), picturesque lower Alps all around 360°
+      const northDrama = 0.46 + 0.54 * Math.max(0, -Math.sin(angle)); // -Z is North
+      const foothillEnv = smoothstep(0.0, 0.34, rNorm);
+      const massifEnv = Math.pow(smoothstep(0.14, 1.0, rNorm), 1.45);
+      // Taper gently at the outermost skirt only if desired — keep high dramatic skyline silhouette at rNorm ~0.85..1.0
+      const crestEnv = massifEnv * (1 - 0.14 * smoothstep(0.92, 1.0, rNorm));
 
-      const ridge1 = ridgedNoise2D(x * 0.0024 + 3.1, z * 0.0024 - 1.7, 5, 907);
-      const ridge2 = ridgedNoise2D(x * 0.0062 - 2.4, z * 0.0062 + 4.3, 4, 919);
-      const foothills = fbm2D(x * 0.0045, z * 0.0045, 3, 941) * 48 * smoothstep(0.0, 0.36, rNorm);
+      const foothills = (0.35 + 0.65 * fbm2D(x * 0.0042 + 1.5, z * 0.0042 - 2.1, 3, 941)) * 34 * foothillEnv;
+      const ridge1 = ridgedNoise2D(x * 0.0021 + 3.1, z * 0.0021 - 1.7, 5, 907);
+      const ridge2 = ridgedNoise2D(x * 0.0054 - 2.4, z * 0.0054 + 4.3, 4, 919);
 
-      // Blend seamlessly from exact playable edge elevation at innerR
-      const edgeX = clamp(x, -162, 162);
-      const edgeZ = clamp(z, -162, 162);
+      const peakAmp = (115 + northDrama * 155) * crestEnv;
+
+      // Iconic Bernese Alps tri-peak skyline to the North (Eiger / Mönch / Jungfrau inspired!)
+      const peakCenter = Math.exp(-(((angle + Math.PI * 0.5) ** 2) / 0.065)) * 125 * crestEnv;
+      const peakEast = Math.exp(-(((angle + Math.PI * 0.31) ** 2) / 0.055)) * 105 * crestEnv;
+      const peakWest = Math.exp(-(((angle + Math.PI * 0.70) ** 2) / 0.06)) * 112 * crestEnv;
+      // Secondary distant peaks to East, West & South for a complete 360° Alpine horizon
+      const peakSW = Math.exp(-(((angle - Math.PI * 0.74) ** 2) / 0.09)) * 78 * crestEnv;
+      const peakSE = Math.exp(-(((angle - Math.PI * 0.28) ** 2) / 0.09)) * 72 * crestEnv;
+
+      // Blend seamlessly from exact playable terrain elevation at inner boundary
+      const edgeX = clamp(x, -166, 166);
+      const edgeZ = clamp(z, -166, 166);
       const edgeH = this.getHeight(edgeX, edgeZ, false);
-      const seamBlend = smoothstep(0.0, 0.14, rNorm);
+      const seamBlend = smoothstep(0.0, 0.18, rNorm);
 
-      // Iconic towering spire silhouettes (Eiger / Mönch / Jungfrau inspired!)
-      const peakA = Math.exp(-(((angle + Math.PI * 0.5) ** 2) / 0.14)) * 145 * Math.pow(Math.max(0, rNorm), 1.46);
-      const peakB = Math.exp(-(((angle + Math.PI * 0.32) ** 2) / 0.10)) * 115 * Math.pow(Math.max(0, rNorm), 1.42);
-      const peakC = Math.exp(-(((angle + Math.PI * 0.72) ** 2) / 0.12)) * 125 * Math.pow(Math.max(0, rNorm), 1.44);
+      const rawMountain =
+        edgeH -
+        0.4 +
+        foothills +
+        peakAmp * (0.32 + ridge1 * 0.72 + ridge2 * 0.24) +
+        peakCenter +
+        peakEast +
+        peakWest +
+        peakSW +
+        peakSE;
 
-      const rawMountain = edgeH - 0.8 + foothills + peakAmp * (0.4 + ridge1 * 0.8 + ridge2 * 0.32) + peakA + peakB + peakC;
-      return edgeH - 0.5 + (rawMountain - (edgeH - 0.5)) * seamBlend;
+      return edgeH - 0.3 + (rawMountain - (edgeH - 0.3)) * seamBlend;
     };
 
     const cols = angularSegs + 1;
     for (let ir = 0; ir <= radialSegs; ir++) {
-      // Nonlinear radial distribution: gentler foothills near village, towering Alpine peaks in distance
       const t = ir / radialSegs;
-      const r = innerR + (outerR - innerR) * Math.pow(t, 1.72);
+      const radialFrac = Math.pow(t, 1.38);
 
       for (let ia = 0; ia <= angularSegs; ia++) {
         const a = (ia / angularSegs) * Math.PI * 2 - Math.PI;
         const cosA = Math.cos(a);
         const sinA = Math.sin(a);
         const sqScale = 1 / Math.max(Math.abs(cosA), Math.abs(sinA));
-        const squareR = 156 * sqScale;
-        const roundness = smoothstep(0.0, 0.24, t);
-        const effectiveR = squareR * (1 - roundness) + Math.max(r, squareR) * roundness;
+        const squareR = 166 * sqScale;
+        // Strictly monotonic radial expansion from playable terrain edge to circular outer rim (no collapsed cliff!)
+        const effectiveR = squareR + (outerR - squareR) * radialFrac;
 
         const x = cosA * effectiveR;
         const z = sinA * effectiveR;
         const y = sampleMountainH(x, z, t, a);
 
         positions.push(x, y, z);
-        uvs.push(a * 14.0, (effectiveR + y * 0.9) * 0.014);
-
-        // Estimate local slope via nearby sample
-        const yDx = sampleMountainH(x + 8, z, t, a);
-        const yDz = sampleMountainH(x, z + 8, t, a);
-        const slope = Math.hypot(yDx - y, yDz - y) / 8;
-        const detailNoise = fbm2D(x * 0.018, z * 0.018, 3, 977);
-
-        // Natural Swiss Alps elevation zones:
-        // Low foothills -> lush meadow; Mid elevation -> deep conifer belt; High -> striated granite & glacier snow!
-        const pineBand = smoothstep(12, 38, y) * (1 - smoothstep(88, 130, y));
-        const rockBand = smoothstep(62, 114, y) + smoothstep(0.36, 0.72, slope) * 0.92;
-        const snowThreshold = 132 + detailNoise * 36 + slope * 48;
-        const snowBand = smoothstep(snowThreshold - 16, snowThreshold + 22, y) * (1 - smoothstep(0.88, 1.38, slope));
-
-        tmpColor.copy(colorMeadow);
-        tmpColor.lerp(colorPine, clamp(pineBand + detailNoise * 0.28, 0, 1));
-        tmpColor.lerp(colorGranite, clamp(rockBand, 0, 1));
-        if (slope > 0.55) {
-          tmpColor.lerp(colorDarkCliff, smoothstep(0.55, 1.1, slope) * 0.48);
-        }
-        tmpColor.lerp(colorSnow, clamp(snowBand, 0, 1));
-
-        // Brighten slightly when modulated by rock detail texture so snow stays luminous crisp white!
-        const texBoost = rockDetailTex ? 1.24 : 1.0;
-        colors.push(
-          Math.min(1.45, tmpColor.r * texBoost),
-          Math.min(1.45, tmpColor.g * texBoost),
-          Math.min(1.45, tmpColor.b * texBoost),
-        );
+        uvs.push(x * 0.0085, z * 0.0085);
       }
     }
 
-    // Proper counter-clockwise front-face winding when viewed from +Y sky above!
+    // Proper counter-clockwise front-face winding when viewed from +Y sky above
     for (let ir = 0; ir < radialSegs; ir++) {
       for (let ia = 0; ia < angularSegs; ia++) {
         const a = ir * cols + ia;
@@ -625,9 +612,48 @@ export class TerrainSystem {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     geo.setIndex(indices);
+    // Compute true 3D surface normals FIRST so elevation & slope biome shading matches actual mountain facets!
     geo.computeVertexNormals();
+
+    const posAttr = geo.attributes.position;
+    const normAttr = geo.attributes.normal;
+    const colors = new Float32Array(posAttr.count * 3);
+    const texBoost = rockDetailTex ? 1.18 : 1.0;
+
+    for (let i = 0; i < posAttr.count; i++) {
+      const x = posAttr.getX(i);
+      const y = posAttr.getY(i);
+      const z = posAttr.getZ(i);
+      const ny = clamp(normAttr.getY(i), 0, 1);
+      const steepness = 1 - ny; // 0 = flat, 0.35+ = steep alpine granite cliff
+
+      const detailNoise = fbm2D(x * 0.012 + 4.2, z * 0.012 - 3.1, 3, 977);
+
+      // Authentic Bernese Alps vertical zonation:
+      // 1) Valley meadow (<35m) -> 2) Dark conifer timberline (22..115m) ->
+      // 3) Striated granite rock faces (steep or >105m) -> 4) Luminous glacier snowcaps (>155m)
+      const pineBand = smoothstep(18, 42, y) * (1 - smoothstep(95, 138, y)) * (1 - smoothstep(0.22, 0.42, steepness));
+      const rockBand = smoothstep(92, 148, y) + smoothstep(0.18, 0.36, steepness) * 0.95;
+      const snowLine = 152 + detailNoise * 34 + steepness * 95;
+      const snowBand = smoothstep(snowLine - 18, snowLine + 24, y) * (1 - smoothstep(0.32, 0.56, steepness));
+
+      tmpColor.copy(colorMeadow);
+      tmpColor.lerp(colorPine, clamp(pineBand * (0.75 + detailNoise * 0.35), 0, 1));
+      tmpColor.lerp(colorGranite, clamp(rockBand, 0, 1));
+      if (steepness > 0.24) {
+        tmpColor.lerp(colorDarkCliff, smoothstep(0.24, 0.52, steepness) * 0.52);
+      }
+      tmpColor.lerp(colorSnow, clamp(snowBand, 0, 1));
+
+      // Keep snow luminous bright white while subtle rock detail adds realistic alpine strata
+      const snowLift = 1 + snowBand * 0.24;
+      colors[i * 3 + 0] = Math.min(1.55, tmpColor.r * texBoost * snowLift);
+      colors[i * 3 + 1] = Math.min(1.55, tmpColor.g * texBoost * snowLift);
+      colors[i * 3 + 2] = Math.min(1.55, tmpColor.b * texBoost * snowLift);
+    }
+
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 
     let detailMap: THREE.Texture | undefined;
     if (rockDetailTex) {
@@ -640,7 +666,7 @@ export class TerrainSystem {
     const mat = new THREE.MeshStandardMaterial({
       map: detailMap,
       vertexColors: true,
-      roughness: 0.95,
+      roughness: 0.94,
       metalness: 0.0,
       flatShading: false,
     });
